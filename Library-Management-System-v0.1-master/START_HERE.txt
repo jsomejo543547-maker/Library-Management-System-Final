@@ -1,0 +1,24 @@
+OPEN THIS PROJECT IN VISUAL STUDIO
+
+1. Extract the entire ZIP to a local folder.
+2. Use Visual Studio 2026 with the .NET desktop development workload and .NET 10 SDK.
+3. Open Library Management System v0.1.slnx in the extracted solution folder.
+4. Restore NuGet packages and select the Debug configuration.
+5. Set Library Management System v0.1 as the startup project (not the Tests project).
+6. Read Library Management System v0.1/README.md before running.
+
+DATABASE
+This source archive contains no live SQL Server database, account records or passwords.
+The default connection is (localdb)\MSSQLLocalDB, database LibraryDB, using Windows authentication.
+For a new installation, follow DATABASE_DOCUMENTATION.md and Database/CreateEmptySchema.sql.
+The schema script creates no accounts or default admin password. Existing records and accounts
+require a separately transferred, authorized SQL Server backup and restore.
+
+DESIGNER AND PUBLISHING
+Use the existing vendor procedure if Guna UI2 requests a valid license/activation.
+Publish profiles may contain paths specific to the original development computer;
+choose local destination folders before publishing from another computer.
+
+Build output, Git history, Visual Studio user settings, database files and signing keys
+were excluded. All project source, Designer/resx files, design references, resources,
+tests, NuGet lockfiles and solution configuration are included.

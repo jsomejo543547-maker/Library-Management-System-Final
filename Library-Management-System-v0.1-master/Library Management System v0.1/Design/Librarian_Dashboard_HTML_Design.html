@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" data-preview="librarian">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#800020">
+<title>Library Management System – Dashboard UI Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --burgundy:#800020;--burgundy-dark:#4A0016;--burgundy-hover:#A01438;
+  --cream:#F3E6D5;--ivory:#FFF9F2;--rose:#D45060;
+  --white:#FFFFFF;--ink:#2B0B14;--muted:#7D5560;--line:#E3CBB8;
+  --soft-line:#F0E2D5;--pale-rose:#F9E3E8;
+  --good:#286B48;--good-soft:#E3F2E8;--warning:#966014;--warning-soft:#FFF0D6;
+  --danger:#B3261E;--danger-soft:#FBE3E1;
+  --display:Fraunces,Georgia,serif;--body:Figtree,"Segoe UI",sans-serif;
+  --shadow:0 22px 70px rgba(74,0,22,.20),0 2px 7px rgba(74,0,22,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:24px 20px 28px;background:#E9DCCB;color:var(--ink);font:14px/1.48 var(--body)}
+button{font:inherit}
+.line-icon{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.stage{max-width:1300px;margin:0 auto}
+.preview-head{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:0 0 14px;color:#5B3A44}
+.preview-head .eyebrow{display:block;text-transform:uppercase;font-weight:800;letter-spacing:.13em;font-size:10px}
+.preview-head strong{font-family:var(--display);font-size:17px}
+.preview-note{font-size:12px;color:#6B4A54;text-align:right}
+.switcher{display:flex;gap:5px;align-items:center;justify-content:center;margin:0 0 14px}
+.switcher button{background:transparent;border:1.5px solid var(--burgundy);color:var(--burgundy);font-weight:700;padding:9px 19px;border-radius:100px;cursor:pointer;transition:.15s}
+.switcher button[aria-pressed="true"]{background:var(--burgundy);color:#fff}
+.switcher button:hover:not([aria-pressed="true"]){background:rgba(128,0,32,.08)}
+html[data-preview="student"] .switcher,html[data-preview="librarian"] .switcher{display:none}
+.window{background:var(--ivory);border-radius:13px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(128,0,32,.09)}
+.window-bar{height:34px;background:#EBEFF5;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#3F4858;font-size:12px}
+.window-bar .dots{display:flex;gap:7px;align-items:center}
+.window-bar .dots i{display:block;width:25px;height:15px;border-radius:4px;background:#CDD5DF}
+.window-bar .dots i:last-child{background:#C75A52}
+.screen{display:none}
+.screen.is-active{display:block}
+.shell{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:780px}
+.sidebar{background:linear-gradient(160deg,#850126 0%,#67001c 57%,var(--burgundy-dark) 100%);color:var(--cream);padding:22px 13px 17px;display:flex;flex-direction:column;min-width:0}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 9px 24px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:17px}
+.brand-icon{width:42px;height:42px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:12px;display:grid;place-items:center;color:#fff;flex:none}
+.brand-icon svg{width:24px;height:24px}
+.brand b{display:block;font-family:var(--display);font-size:17px;color:#fff;line-height:1.05;letter-spacing:-.03em}
+.brand small{display:block;color:#E7BDCC;font-size:10px;letter-spacing:.12em;font-weight:800;text-transform:uppercase;margin-top:5px}
+.nav-group{font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:#C695A4;padding:4px 13px 10px}
+.nav{display:flex;flex-direction:column;gap:4px;min-width:0}
+.nav button{display:flex;align-items:center;gap:12px;min-width:0;width:100%;border:0;background:transparent;color:#F5DDE3;text-align:left;padding:0 13px;height:43px;border-radius:9px;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.nav button svg{width:18px;height:18px;flex:none}
+.nav button:hover{background:rgba(255,255,255,.13)}
+.nav button.active{background:var(--ivory);color:var(--burgundy);box-shadow:0 3px 9px rgba(0,0,0,.04);font-weight:800}
+.nav .nav-logout{margin-top:auto;border-top:1px solid rgba(255,255,255,.16);padding-top:14px;border-radius:0;height:56px}
+.nav-footer{margin-top:auto;display:flex;gap:8px;align-items:center;padding:14px 10px 0;border-top:1px solid rgba(255,255,255,.15)}
+.avatar{width:34px;height:34px;display:grid;place-items:center;background:#F2DDE1;color:var(--burgundy);border-radius:50%;font-size:12px;font-weight:800;flex:none}
+.nav-footer b{display:block;color:#fff;font-size:12px;line-height:1.2}
+.nav-footer small{font-size:11px;color:#E0B8C3}
+.nav-foot-end{margin-left:auto;display:grid;place-items:center;color:#fff;background:transparent;border:0;border-radius:7px;padding:6px;cursor:pointer}
+.nav-foot-end svg{width:17px;height:17px}
+.main{padding:29px 30px 28px;min-width:0;background:var(--ivory)}
+.topline{display:flex;justify-content:space-between;gap:18px;align-items:start;margin:0 0 20px}
+.eyebrow{display:flex;align-items:center;gap:8px;color:var(--rose);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.16em;margin-bottom:6px}
+.eyebrow:before{content:"";width:18px;height:2px;background:var(--rose);border-radius:2px}
+h1,h2,h3,p{margin-top:0}
+h1,h2,h3{font-family:var(--display);color:var(--burgundy);line-height:1.16}
+h1{font-size:30px;letter-spacing:-.035em;margin:0 0 6px}
+h2{font-size:18px;letter-spacing:-.02em;margin:0}
+h3{font-size:16px;letter-spacing:-.01em;margin:0}
+.subtitle{margin:0;color:var(--muted);font-size:13.5px}
+.today{white-space:nowrap;color:var(--muted);font-weight:600;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;display:flex;align-items:center;gap:7px;margin-top:10px}
+.today svg{width:15px;height:15px;color:var(--burgundy)}
+.button{border-radius:9px;border:1.5px solid var(--burgundy);height:40px;padding:0 16px;font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;gap:8px;justify-content:center;cursor:pointer;transition:transform .12s,background .16s,box-shadow .16s;white-space:nowrap}
+.button svg{height:16px;width:16px}
+.button.primary{background:var(--burgundy);color:white}
+.button.primary:hover{background:var(--burgundy-hover);border-color:var(--burgundy-hover);box-shadow:0 4px 12px rgba(128,0,32,.18)}
+.button.outline{color:var(--burgundy);background:transparent}
+.button.outline:hover{background:var(--cream)}
+.button.small{height:34px;padding:0 12px;font-size:12px}
+.button:active{transform:translateY(1px)}
+.link-button{display:inline-flex;gap:6px;align-items:center;border:none;background:transparent;color:var(--burgundy);font-size:12px;font-weight:800;cursor:pointer;padding:5px 1px}
+.link-button svg{width:14px;height:14px}
+.link-button:hover{text-decoration:underline}
+.card{background:var(--white);border:1.5px solid var(--line);border-radius:12px;min-width:0}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:15px;margin:0 0 13px}
+.section-head .helper{color:var(--muted);font-size:12px;margin-top:4px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.kpi{background:var(--cream);border-radius:12px;padding:15px 16px;min-width:0;position:relative;overflow:hidden;border:1px solid transparent}
+.kpi .kpi-top{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:9px}
+.kpi .kpi-top span{font-weight:700;font-size:12px;color:#714752}
+.kpi .kpi-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:8px;background:rgba(128,0,32,.08);color:var(--burgundy);flex:none}
+.kpi .kpi-icon svg{width:16px;height:16px}
+.kpi strong{display:block;font:700 31px/1.1 var(--display);color:var(--burgundy);letter-spacing:-.03em;margin-bottom:6px}
+.kpi small{display:block;font-size:11px;color:var(--muted)}
+.kpi.danger{background:#fff;border-color:#E9B0AC;box-shadow:inset 4px 0 0 var(--danger)}
+.kpi.danger strong,.kpi.danger .kpi-icon{color:var(--danger)}
+.kpi.danger .kpi-icon{background:var(--danger-soft)}
+.kpi.warn{background:#fff7e9;border-color:#F0D7A5}
+.kpi.warn strong,.kpi.warn .kpi-icon{color:var(--warning)}
+.kpi.warn .kpi-icon{background:#FFF0D6}
+/* student */
+.student-feature{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.8fr);gap:14px;margin-bottom:22px}
+.welcome{position:relative;min-height:174px;background:linear-gradient(120deg,var(--burgundy) 0%,#66001D 68%,#480015 100%);border-radius:12px;color:#fff;overflow:hidden;padding:23px 26px;display:flex;align-items:center}
+.welcome-content{z-index:2;position:relative;max-width:65%}
+.welcome .mini{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.16em;color:#E8B3C1;margin-bottom:8px}
+.welcome h2{color:#fff;font-size:24px;margin:0 0 7px;line-height:1.12}
+.welcome p{color:#F4D9DF;max-width:420px;font-size:12.5px;margin-bottom:14px}
+.welcome .button{color:var(--burgundy);background:var(--ivory);border-color:var(--ivory);height:35px}
+.welcome .button:hover{background:#fff}
+.book-art{position:absolute;right:28px;bottom:18px;height:142px;width:204px;opacity:.98}
+.book-art .art-disc{position:absolute;width:170px;height:170px;border-radius:50%;right:-18px;bottom:-38px;background:rgba(255,255,255,.075)}
+.book-art .art-book{position:absolute;bottom:4px;transform-origin:bottom;border-radius:3px 8px 8px 3px;box-shadow:inset 7px 0 0 rgba(0,0,0,.18),0 7px 15px rgba(0,0,0,.20);border:1px solid rgba(255,255,255,.30)}
+.book-art .art-book:after{content:"";position:absolute;top:22px;left:16px;right:14px;border-top:1px solid rgba(255,255,255,.6);border-bottom:1px solid rgba(255,255,255,.4);height:18px}
+.art-book.a{left:22px;height:102px;width:57px;transform:rotate(-13deg);background:#CA6C73}
+.art-book.b{left:79px;height:139px;width:63px;transform:rotate(-2deg);background:#F2D5BA}
+.art-book.c{left:140px;height:113px;width:57px;transform:rotate(12deg);background:#AF748A}
+.next-due{padding:17px 19px;display:flex;flex-direction:column;min-width:0;background:#fff}
+.next-due .top{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.next-due .top .tiny{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--warning-soft);color:var(--warning)}
+.next-due .top svg{width:18px;height:18px}
+.next-due .sub-k{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.next-due .days{font:700 35px/1.1 var(--display);color:var(--burgundy);margin:8px 0 1px}
+.next-due .days small{font:600 13px var(--body);color:var(--muted)}
+.next-due .next-title{font-size:13px;font-weight:700;margin:5px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.next-due .next-date{font-size:11px;color:var(--muted);margin:0 0 auto}
+.next-due .link-button{margin-top:8px;align-self:start}
+.student-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(275px,.85fr);gap:17px;align-items:start}
+.loans-card{overflow:hidden}
+.card-heading{padding:14px 17px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between}
+.card-heading h2{font-size:18px}
+.card-heading p{font-size:11px;color:var(--muted);margin:3px 0 0}
+.filter-bar{display:flex;gap:6px;padding:10px 17px;background:#FFFCF8;border-bottom:1px solid var(--soft-line);flex-wrap:wrap}
+.filter-btn{background:transparent;border:1px solid transparent;border-radius:99px;color:var(--muted);padding:5px 10px;font-size:11px;font-weight:800;cursor:pointer}
+.filter-btn.active{background:var(--pale-rose);border-color:#E9BCC9;color:var(--burgundy)}
+.filter-btn:hover{color:var(--burgundy)}
+.loan-list{padding:0 16px}
+.loan-row{display:grid;grid-template-columns:40px minmax(0,1fr) 95px;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--soft-line)}
+.loan-row:last-child{border-bottom:0}
+.book-cover{width:39px;height:57px;display:grid;place-items:center;background:var(--burgundy);border-radius:2px 6px 6px 2px;box-shadow:inset 5px 0 rgba(0,0,0,.22);color:#fff;position:relative;flex:none}
+.book-cover svg{width:18px;height:18px;opacity:.8}
+.book-cover.olive{background:#6E6347}.book-cover.navy{background:#405668}.book-cover.plum{background:#6C3B56}.book-cover.rose{background:#9B5368}
+.loan-row b{display:block;font-size:12.5px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.loan-row .author{font-size:11px;color:var(--muted);display:block;margin:2px 0 7px}
+.progress{height:5px;border-radius:9px;background:#F0E2D5;overflow:hidden;width:100%}
+.progress i{height:100%;background:var(--burgundy);border-radius:9px;display:block;max-width:100%}
+.progress.soon i{background:#C88429}.progress.late i{background:var(--danger)}
+.loan-row .loan-meta{font-size:10px;color:var(--muted);margin-top:4px;display:block}
+.loan-right{text-align:right;align-self:center}
+.loan-right strong{font-size:12px;display:block;margin-bottom:7px;white-space:nowrap}
+.pill{display:inline-flex;padding:4px 9px;border-radius:100px;font-size:10px;font-weight:800;white-space:nowrap}
+.pill.good{background:var(--good-soft);color:var(--good)}
+.pill.soon{background:var(--warning-soft);color:var(--warning)}
+.pill.late{background:var(--danger-soft);color:var(--danger)}
+.loan-empty{padding:35px 14px;text-align:center;color:var(--muted);font-size:13px}
+.loan-empty b{color:var(--burgundy);display:block;margin-bottom:4px;font:700 16px var(--display)}
+.student-aside{display:flex;flex-direction:column;gap:16px}
+.quick-card{padding:16px}
+.quick-card h2,.mini-liked h2{font-size:17px;margin:0 0 10px}
+.quick-link{display:flex;gap:11px;align-items:center;background:#FFF9F3;border:1px solid var(--soft-line);border-radius:9px;padding:10px 11px;margin-bottom:8px;width:100%;text-align:left;cursor:pointer;color:var(--ink);transition:.12s}
+.quick-link:last-child{margin:0}
+.quick-link:hover{background:var(--cream);border-color:var(--line)}
+.quick-link .ql-icon{display:grid;place-items:center;width:32px;height:32px;background:var(--cream);color:var(--burgundy);border-radius:8px;flex:none}
+.quick-link .ql-icon svg{width:17px;height:17px}
+.quick-link b{font-size:12px;display:block}.quick-link small{font-size:10.5px;color:var(--muted);display:block}
+.quick-link .arrow{margin-left:auto;color:var(--burgundy);width:14px;height:14px}
+.mini-liked{padding:15px 16px}
+.liked-item{display:flex;gap:9px;align-items:center;padding:9px 0;border-top:1px solid var(--soft-line)}
+.liked-item:first-of-type{border:0;padding-top:1px}
+.liked-item .book-cover{height:42px;width:29px}
+.liked-item .book-cover svg{width:14px;height:14px}
+.liked-item b{display:block;font-size:11.5px}.liked-item small{color:var(--muted);font-size:10.5px}
+.liked-item .heart{margin-left:auto;color:var(--rose);width:16px;height:16px;fill:var(--rose)}
+/* librarian */
+.lib-grid{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:19px}
+.lib-grid .kpi{padding:13px}
+.lib-grid .kpi strong{font-size:29px}
+.lib-grid .kpi .kpi-top span{font-size:11.5px}
+.toolbar{display:flex;gap:10px;align-items:center}
+.updated{display:block;color:var(--muted);font-size:10.5px;text-align:right;margin-top:6px}
+.lib-panels{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(245px,.73fr);gap:17px;margin-bottom:19px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:555px;font-size:11.5px}
+thead{background:var(--cream);text-align:left}
+th{padding:11px 13px;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:800;white-space:nowrap}
+td{border-top:1px solid var(--soft-line);padding:12px 13px;vertical-align:middle}
+td strong{font-size:11.5px}
+td .secondary{font-size:10px;color:var(--muted)}
+tr:hover td{background:#FFFAF5}
+.event-pill{display:inline-flex;border-radius:100px;font-size:10px;font-weight:800;padding:4px 8px}
+.event-pill.borrow{background:var(--pale-rose);color:var(--burgundy)}
+.event-pill.return{background:var(--good-soft);color:var(--good)}
+.event-pill.extend{background:var(--warning-soft);color:var(--warning)}
+.alerts{padding:0 15px 6px}
+.alert{display:flex;gap:11px;padding:16px 0;border-bottom:1px solid var(--soft-line);align-items:start}
+.alert:last-child{border-bottom:0}
+.alert-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--danger-soft);color:var(--danger);flex:none}
+.alert-icon svg{width:18px;height:18px}
+.alert-icon.warn{background:var(--warning-soft);color:var(--warning)}
+.alert-icon.soft{background:var(--cream);color:var(--burgundy)}
+.alert b{font-size:12.5px;display:block;margin:0 0 3px}
+.alert p{font-size:11px;color:var(--muted);margin:0 0 3px}
+.alert button{border:0;background:transparent;padding:0;color:var(--burgundy);font-size:11px;font-weight:800;cursor:pointer}
+.rank-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.rank-card{padding:0;overflow:hidden}
+.rank-card header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:14px 15px;border-bottom:1px solid var(--line)}
+.rank-card header h3{font-size:16px}
+.rank-card header span{color:var(--muted);font-size:11px}
+.rank-list{list-style:none;margin:0;padding:5px 14px 9px}
+.rank-list li{display:grid;grid-template-columns:23px minmax(0,1fr) auto;column-gap:8px;align-items:center;padding:10px 0 8px;border-bottom:1px solid var(--soft-line)}
+.rank-list li:last-child{border:0}
+.rank-number{height:22px;width:22px;border-radius:50%;background:var(--cream);color:var(--burgundy);font-size:10px;font-weight:800;display:grid;place-items:center}
+.rank-list li:first-child .rank-number{background:var(--burgundy);color:#fff}
+.rank-title{min-width:0}
+.rank-title b{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.rank-title small{font-size:10px;color:var(--muted)}
+.rank-count{color:var(--burgundy);font-weight:800;font-size:13px}
+.rank-track{grid-column:2/4;height:4px;background:var(--soft-line);border-radius:9px;margin-top:7px;overflow:hidden}
+.rank-track i{display:block;height:100%;background:var(--burgundy);border-radius:9px}
+.preview-foot{font-size:11.5px;color:#6C4A53;text-align:center;margin:12px 0 0}
+.toast{position:fixed;bottom:23px;left:50%;transform:translate(-50%,12px);padding:11px 17px;border-radius:10px;background:var(--burgundy-dark);color:#fff;font-size:12px;box-shadow:0 8px 22px rgba(0,0,0,.14);opacity:0;pointer-events:none;transition:transform .2s,opacity .2s;z-index:60;max-width:calc(100vw - 24px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1160px){
+ .lib-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .rank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rank-grid .rank-card:last-child{grid-column:1/-1}
+ .student-feature{grid-template-columns:minmax(0,1.3fr) minmax(240px,.8fr)}
+}
+@media (max-width:970px){
+ .main{padding:23px 21px 25px}
+ .shell{grid-template-columns:192px minmax(0,1fr)}
+ .brand b{font-size:15px}
+ .student-feature{grid-template-columns:1fr}
+ .welcome{min-height:160px}
+ .next-due{min-height:148px}
+ .student-body,.lib-panels{grid-template-columns:1fr}
+ .student-aside{display:grid;grid-template-columns:1fr 1fr}
+ .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lib-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:710px){
+ body{padding:12px 8px 20px}
+ .shell{display:flex;flex-direction:column;min-height:0}
+ .sidebar{padding:11px 11px 7px}
+ .brand{padding:1px 3px 11px;margin-bottom:7px;border-bottom-color:rgba(255,255,255,.13)}
+ .brand-icon{width:31px;height:31px;border-radius:8px}
+ .brand-icon svg{width:18px;height:18px}
+ .brand b{font-size:13px}.brand small{font-size:8px;margin-top:2px}
+ .nav-group,.nav-footer{display:none}
+ .nav{display:flex;flex-direction:row;overflow-x:auto;padding-bottom:7px;gap:5px}
+ .nav button{flex:none;width:auto;height:35px;padding:0 11px;gap:6px;font-size:11px}
+ .nav button svg{width:14px;height:14px}
+ .nav .nav-logout{margin-top:0;border:0;padding-top:0;height:35px;border-radius:9px}
+ .main{padding:18px 15px 20px}
+ h1{font-size:25px}
+ .today{display:none}
+ .student-aside{grid-template-columns:1fr}
+ .rank-grid{grid-template-columns:1fr}
+ .rank-grid .rank-card:last-child{grid-column:auto}
+ .welcome-content{max-width:70%}
+ .book-art{transform:scale(.75);transform-origin:right bottom;right:6px}
+}
+@media (max-width:480px){
+ .preview-head{flex-direction:column;align-items:start;gap:1px}
+ .preview-note{text-align:left}
+ .switcher{justify-content:stretch}.switcher button{flex:1;padding:8px 9px;font-size:12px}
+ .kpi-grid,.lib-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kpi{padding:11px}.kpi strong{font-size:26px}
+ .kpi .kpi-top span{font-size:10.5px}
+ .toolbar{align-items:flex-end;flex-direction:column}
+ .topline{gap:5px}
+ .loan-row{grid-template-columns:33px minmax(0,1fr);gap:9px}
+ .loan-row .book-cover{width:33px;height:46px}
+ .loan-right{grid-column:2;text-align:left;display:flex;align-items:center;gap:8px}
+ .loan-right strong{margin:0}
+ .welcome{min-height:150px;padding:18px}
+ .welcome h2{font-size:20px}
+ .welcome p{font-size:11px}
+ .book-art{opacity:.55;transform:scale(.65)}
+ .welcome-content{max-width:84%}
+ .card-heading{padding:12px 13px}
+ .loan-list{padding:0 12px}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11a3 3 0 0 1 3 3v15c0-1.6-1.2-2.4-3-2.4H5.5A2.5 2.5 0 0 0 3 21zM21 5.5A2.5 2.5 0 0 0 18.5 3H17a3 3 0 0 0-3 3v15c0-1.6 1.2-2.4 3-2.4h1.5A2.5 2.5 0 0 1 21 21z"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM9 21v-7h6v7"/></symbol>
+ <symbol id="i-books" viewBox="0 0 24 24"><path d="M4 4h4v17H4zM10 3h4v18h-4zM16 7l4-1 3 14-4 1z"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 8.6c0 5.1-8.8 11.6-8.8 11.6S3.2 13.7 3.2 8.6a4.7 4.7 0 0 1 8.8-2.1 4.7 4.7 0 0 1 8.8 2.1z"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V9M10 20V4M16 20v-8M22 20V7"/></symbol>
+ <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="3.5"/><path d="M2 20v-2a7 7 0 0 1 14 0v2zM17 4a3.5 3.5 0 0 1 0 7M18 14a5 5 0 0 1 4 5v1"/></symbol>
+ <symbol id="i-swap" viewBox="0 0 24 24"><path d="M5 7h15m-4-4 4 4-4 4M19 17H4m4-4-4 4 4 4"/></symbol>
+ <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM8 8h8M8 12h8M8 16h5"/></symbol>
+ <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v12h14V9M10 13h4"/></symbol>
+ <symbol id="i-exit" viewBox="0 0 24 24"><path d="M10 4H4v16h6M14 7l5 5-5 5M19 12H8"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+ <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10 3h4l9 17H1zM12 9v5M12 18h.01"/></symbol>
+ <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.4 7 .9-5.1 5 .9 7-5.9-3.2-5.9 3.2.9-7-5.1-5 7-.9z"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></symbol>
+</svg>
+<div class="stage">
+ <div class="preview-head">
+  <div><span class="eyebrow">Library management system · UI design preview</span><strong>Two home dashboards, one consistent design system</strong></div>
+  <div class="preview-note">Burgundy · Cream · Ivory · Dusty Rose<br>HTML prototype using sample data</div>
+ </div>
+ <div class="switcher" role="group" aria-label="Choose dashboard preview">
+  <button type="button" data-switch="student" aria-pressed="true">Student dashboard</button>
+  <button type="button" data-switch="librarian" aria-pressed="false">Librarian dashboard</button>
+ </div>
+ <div class="window">
+  <div class="window-bar"><span id="window-title">Library Management System — Student dashboard</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+
+  <section id="student-screen" class="screen is-active" aria-label="Student dashboard">
+   <div class="shell">
+    <aside class="sidebar">
+     <div class="brand"><div class="brand-icon"><svg class="line-icon"><use href="#i-book"/></svg></div><div><b>Library<br>System</b><small>Student portal</small></div></div>
+     <div class="nav-group">Your library</div>
+     <nav class="nav" aria-label="Student navigation">
+      <button class="active" type="button" aria-current="page" data-nav="Student dashboard"><svg class="line-icon"><use href="#i-home"/></svg>Dashboard</button>
+      <button type="button" data-nav="Book catalog"><svg class="line-icon"><use href="#i-books"/></svg>Book catalog</button>
+      <button type="button" data-nav="My borrowed books"><svg class="line-icon"><use href="#i-book"/></svg>My borrowed books</button>
+      <button type="button" data-nav="Liked books"><svg class="line-icon"><use href="#i-heart"/></svg>Liked books</button>
+      <button type="button" data-nav="Library leaderboards"><svg class="line-icon"><use href="#i-chart"/></svg>Leaderboards</button>
+      <button class="nav-logout" type="button" data-nav="Log out"><svg class="line-icon"><use href="#i-exit"/></svg>Log out</button>
+     </nav>
+     <div class="nav-footer"><div class="avatar">MS</div><div><b>Maria Santos</b><small>Student account</small></div><button class="nav-foot-end" type="button" data-nav="Account details" aria-label="Account details"><svg class="line-icon"><use href="#i-arrow"/></svg></button></div>
+    </aside>
+    <main class="main">
+     <div class="topline"><div><div class="eyebrow">Student overview</div><h1>Student dashboard</h1><p class="subtitle">Welcome back, Maria. Pick up right where you left off.</p></div><div class="today"><svg class="line-icon"><use href="#i-calendar"/></svg><span data-today></span></div></div>
+     <div class="student-feature">
+      <div class="welcome"><div class="welcome-content"><div class="mini">Your reading journey</div><h2>A good book is always<br>within reach.</h2><p>Explore stories, revisit your favorites, and keep every borrowing date in view.</p><button class="button" type="button" data-nav="Book catalog">Explore books <svg class="line-icon"><use href="#i-arrow"/></svg></button></div><div class="book-art" aria-hidden="true"><div class="art-disc"></div><div class="art-book a"></div><div class="art-book b"></div><div class="art-book c"></div></div></div>
+      <div class="next-due card"><div class="top"><div class="sub-k">Next book to return</div><div class="tiny"><svg class="line-icon"><use href="#i-clock"/></svg></div></div><div class="days">3 <small>days left</small></div><div class="next-title">Noli Me Tangere</div><p class="next-date" data-upcoming-due></p><button class="link-button" type="button" data-nav="My borrowed books">View my loans <svg class="line-icon"><use href="#i-arrow"/></svg></button></div>
+     </div>
+     <div class="section-head"><div><h2>My library at a glance</h2><div class="helper">A quick summary of your account and reading activity.</div></div></div>
+     <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-top"><span>Currently borrowed</span><div class="kpi-icon"><svg class="line-icon"><use href="#i-books"/></svg></div></div><strong>03</strong><small>Books in your care</small></div>
+      <div class="kpi warn"><div class="kpi-top"><span>Due soon</span><div class="kpi-icon"><svg class="line-icon"><use href="#i-clock"/></svg></div></div><strong>01</strong><small>Within the next 7 days</small></div>
+      <div class="kpi"><div class="kpi-top"><span>Overdue books</span><div class="kpi-icon"><svg class="line-icon"><use href="#i-alert"/></svg></div></div><strong>00</strong><small>You're all caught up</small></div>
+      <div class="kpi"><div class="kpi-top"><span>Liked books</span><div class="kpi-icon"><svg class="line-icon"><use href="#i-heart"/></svg></div></div><strong>12</strong><small>Saved to your favorites</small></div>
+     </div>
+     <div class="student-body">
+      <section class="card loans-card"><div class="card-heading"><div><h2>My current loans</h2><p>Keep an eye on your borrowed books and return dates.</p></div><button class="link-button" type="button" data-nav="My borrowed books">View all <svg class="line-icon"><use href="#i-arrow"/></svg></button></div>
+       <div class="filter-bar" role="group" aria-label="Filter current loans"><button class="filter-btn active" type="button" data-loan-filter="all" aria-pressed="true">All loans</button><button class="filter-btn" type="button" data-loan-filter="soon" aria-pressed="false">Due soon</button><button class="filter-btn" type="button" data-loan-filter="late" aria-pressed="false">Overdue</button></div>
+       <div class="loan-list" id="student-loans"></div>
+      </section>
+      <aside class="student-aside">
+       <div class="card quick-card"><h2>Quick access</h2>
+        <button class="quick-link" type="button" data-nav="Book catalog"><span class="ql-icon"><svg class="line-icon"><use href="#i-search"/></svg></span><span><b>Browse the catalog</b><small>Find your next read</small></span><svg class="arrow line-icon"><use href="#i-arrow"/></svg></button>
+        <button class="quick-link" type="button" data-nav="My borrowed books"><span class="ql-icon"><svg class="line-icon"><use href="#i-calendar"/></svg></span><span><b>Check return dates</b><small>View your active loans</small></span><svg class="arrow line-icon"><use href="#i-arrow"/></svg></button>
+        <button class="quick-link" type="button" data-nav="Library leaderboards"><span class="ql-icon"><svg class="line-icon"><use href="#i-chart"/></svg></span><span><b>Explore leaderboards</b><small>See popular titles</small></span><svg class="arrow line-icon"><use href="#i-arrow"/></svg></button>
+       </div>
+       <div class="card mini-liked"><h2>Recently liked</h2><div class="liked-item"><div class="book-cover navy"><svg class="line-icon"><use href="#i-book"/></svg></div><div><b>Clean Code</b><small>Robert C. Martin</small></div><svg class="heart line-icon"><use href="#i-heart"/></svg></div><div class="liked-item"><div class="book-cover plum"><svg class="line-icon"><use href="#i-book"/></svg></div><div><b>A Brief History of Time</b><small>Stephen Hawking</small></div><svg class="heart line-icon"><use href="#i-heart"/></svg></div><button class="link-button" type="button" data-nav="Liked books">See liked books <svg class="line-icon"><use href="#i-arrow"/></svg></button></div>
+      </aside>
+     </div>
+    </main>
+   </div>
+  </section>
+
+  <section id="librarian-screen" class="screen" aria-label="Librarian dashboard">
+   <div class="shell">
+    <aside class="sidebar">
+     <div class="brand"><div class="brand-icon"><svg class="line-icon"><use href="#i-book"/></svg></div><div><b>Library<br>System</b><small>Staff workspace</small></div></div>
+     <div class="nav-group">Management</div>
+     <nav class="nav" aria-label="Librarian navigation">
+      <button type="button" class="active" aria-current="page" data-nav="Librarian dashboard"><svg class="line-icon"><use href="#i-home"/></svg>Dashboard</button>
+      <button type="button" data-nav="Manage books"><svg class="line-icon"><use href="#i-books"/></svg>Manage books</button>
+      <button type="button" data-nav="Borrow books"><svg class="line-icon"><use href="#i-plus"/></svg>Borrow books</button>
+      <button type="button" data-nav="Returns"><svg class="line-icon"><use href="#i-swap"/></svg>Returns</button>
+      <button type="button" data-nav="Students"><svg class="line-icon"><use href="#i-users"/></svg>Students</button>
+      <button type="button" data-nav="Receipts"><svg class="line-icon"><use href="#i-receipt"/></svg>Receipts</button>
+      <button type="button" data-nav="Archived books"><svg class="line-icon"><use href="#i-archive"/></svg>Archived books</button>
+      <button type="button" class="nav-logout" data-nav="Log out"><svg class="line-icon"><use href="#i-exit"/></svg>Log out</button>
+     </nav>
+     <div class="nav-footer"><div class="avatar">AD</div><div><b>Library staff</b><small>Librarian account</small></div><button class="nav-foot-end" type="button" data-nav="Account details" aria-label="Account details"><svg class="line-icon"><use href="#i-arrow"/></svg></button></div>
+    </aside>
+    <main class="main">
+     <div class="topline"><div><div class="eyebrow">Library operations overview</div><h1>Librarian dashboard</h1><p class="subtitle">Everything you need to run the library, all in one place.</p></div><div class="toolbar"><div><button id="refresh-lib" class="button outline" type="button"><svg class="line-icon"><use href="#i-refresh"/></svg>Refresh</button><span class="updated" id="last-updated">Last updated just now</span></div></div></div>
+     <div class="kpi-grid lib-grid">
+      <div class="kpi"><div class="kpi-top"><span>Total books</span><div class="kpi-icon"><svg class="line-icon"><use href="#i-books"/></svg></div></div><strong>248</strong><small>Copies in inventory</small></div>
+      <div class="kpi"><div class="kpi-top"><span>Available books</span><div class="kpi-icon"><svg class="line-icon"><use href="#i-check"/></svg></div></div><strong>183</strong><small>Ready to borrow</small></div>
+      <div class="kpi"><div class="kpi-top"><span>Borrowed books</span><div class="kpi-icon"><svg class="line-icon"><use href="#i-swap"/></svg></div></div><strong>65</strong><small>Outstanding loans</small></div>
+      <div class="kpi"><div class="kpi-top"><span>Registered users</span><div class="kpi-icon"><svg class="line-icon"><use href="#i-users"/></svg></div></div><strong>412</strong><small>Active accounts</small></div>
+      <div class="kpi danger"><div class="kpi-top"><span>Overdue books</span><div class="kpi-icon"><svg class="line-icon"><use href="#i-alert"/></svg></div></div><strong>07</strong><small>Need follow-up</small></div>
+     </div>
+     <div class="lib-panels">
+      <section class="card"><div class="card-heading"><div><h2>Recent transactions</h2><p>Latest borrowing and returning activity.</p></div><button class="link-button" type="button" data-nav="Returns">View records <svg class="line-icon"><use href="#i-arrow"/></svg></button></div>
+       <div class="table-wrap"><table><thead><tr><th>Borrow ID</th><th>Event time</th><th>Action</th><th>Book title</th><th>Borrower</th></tr></thead><tbody id="transactions"></tbody></table></div>
+      </section>
+      <section class="card"><div class="card-heading"><div><h2>Needs attention</h2><p>Items worth checking today.</p></div></div><div class="alerts">
+       <div class="alert"><div class="alert-icon"><svg class="line-icon"><use href="#i-alert"/></svg></div><div><b>7 overdue loans</b><p>Follow up on books past their return dates.</p><button type="button" data-nav="Returns">Review returns →</button></div></div>
+       <div class="alert"><div class="alert-icon warn"><svg class="line-icon"><use href="#i-clock"/></svg></div><div><b>12 due in the next 7 days</b><p>Keep upcoming returns in view.</p><button type="button" data-nav="Returns">See due dates →</button></div></div>
+       <div class="alert"><div class="alert-icon soft"><svg class="line-icon"><use href="#i-books"/></svg></div><div><b>5 low-stock titles</b><p>Popular books with just one copy left.</p><button type="button" data-nav="Manage books">Manage inventory →</button></div></div>
+      </div></section>
+     </div>
+     <div class="section-head"><div><h2>Popular books</h2><div class="helper">See what readers like, borrow, and view most.</div></div><button class="link-button" type="button" data-nav="Library leaderboards">Explore rankings <svg class="line-icon"><use href="#i-arrow"/></svg></button></div>
+     <div class="rank-grid" id="rankings">
+      <section class="card rank-card"><header><h3>Most liked books</h3><span>Likes</span></header><ol class="rank-list" id="rank-liked"></ol></section>
+      <section class="card rank-card"><header><h3>Most borrowed books</h3><span>Borrows</span></header><ol class="rank-list" id="rank-borrowed"></ol></section>
+      <section class="card rank-card"><header><h3>Most viewed books</h3><span>Views</span></header><ol class="rank-list" id="rank-viewed"></ol></section>
+     </div>
+    </main>
+   </div>
+  </section>
+ </div>
+ <p class="preview-foot">Design preview only · Example names, books, dates, and counts. Navigation is illustrative. Connect the final WinForms dashboards to your existing SQL Server data and forms.</p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+ const $=s=>document.querySelector(s);
+ const $$=s=>[...document.querySelectorAll(s)];
+ const mode=document.documentElement.getAttribute('data-preview')||'both';
+ const icons=(name,extra='')=>`<svg class="line-icon ${extra}" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+ const pad=n=>String(n).padStart(2,'0');
+ const addDays=days=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+days);return d};
+ const fmt=d=>new Intl.DateTimeFormat('en-PH',{month:'short',day:'numeric',year:'numeric'}).format(d);
+ $$('[data-today]').forEach(el=>el.textContent=new Intl.DateTimeFormat('en-PH',{month:'long',day:'numeric',year:'numeric'}).format(new Date()));
+ $('[data-upcoming-due]').textContent='Due '+fmt(addDays(3));
+ let current=mode==='librarian'?'librarian':'student';
+ function show(role){
+   current=role;
+   $$('.screen').forEach(el=>el.classList.toggle('is-active',el.id===role+'-screen'));
+   $$('[data-switch]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.switch===role)));
+   $('#window-title').textContent='Library Management System — '+(role==='student'?'Student':'Librarian')+' dashboard';
+ }
+ if(mode==='student'||mode==='librarian')show(mode);
+ $$('[data-switch]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.switch)));
+ let toastHandle;
+ function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastHandle);toastHandle=setTimeout(()=>el.classList.remove('show'),2600)}
+ $$('[data-nav]').forEach(b=>b.addEventListener('click',()=>{
+   const name=b.dataset.nav;
+   if(name==='Student dashboard'){show('student');return}
+   if(name==='Librarian dashboard'){show('librarian');return}
+   toast(name+' — opens the existing form in your WinForms application.');
+ }));
+ const loans=[
+  {title:'Noli Me Tangere',author:'José Rizal',cover:'rose',borrowed:-11,due:3},
+  {title:'Clean Code',author:'Robert C. Martin',cover:'navy',borrowed:-4,due:10},
+  {title:'Philippine History',author:'Gregorio Zaide',cover:'olive',borrowed:-6,due:20}
+ ];
+ function renderLoans(filter){
+  const arr=loans.filter(l=>filter==='all'||(filter==='soon'&&l.due<=7&&l.due>=0)||(filter==='late'&&l.due<0));
+  $('#student-loans').innerHTML=arr.length?arr.map(l=>{
+    const total=l.due-l.borrowed;const elapsed=Math.max(0,-l.borrowed);
+    const ratio=Math.min(100,Math.max(0,Math.round(100*elapsed/total)));
+    const status=l.due<0?'late':l.due<=7?'soon':'good';
+    return `<div class="loan-row"><div class="book-cover ${l.cover}">${icons('book')}</div><div><b>${l.title}</b><span class="author">${l.author}</span><div class="progress ${status}"><i style="width:${ratio}%"></i></div><span class="loan-meta">Borrowed ${fmt(addDays(l.borrowed))}</span></div><div class="loan-right"><strong>${fmt(addDays(l.due))}</strong><span class="pill ${status}">${status==='late'?'Overdue':status==='soon'?'Due soon':'On time'}</span></div></div>`;
+  }).join(''):'<div class="loan-empty"><b>No books here</b>There are no loans in this category.</div>';
+ }
+ renderLoans('all');
+ $$('[data-loan-filter]').forEach(b=>b.addEventListener('click',()=>{
+  $$('[data-loan-filter]').forEach(e=>{e.classList.toggle('active',e===b);e.setAttribute('aria-pressed',String(e===b))});
+  renderLoans(b.dataset.loanFilter);
+ }));
+ const tx=[
+   ['BR-1042','Today · 10:42 AM','Borrowed','Clean Code','Maria Santos'],
+   ['BR-1041','Today · 9:16 AM','Returned','Noli Me Tangere','Juan Dela Cruz'],
+   ['BR-1040','Yesterday · 3:21 PM','Borrowed','Discrete Mathematics','Ana Reyes'],
+   ['BR-1039','Yesterday · 1:08 PM','Extended','Philippine History','Carlo Mendoza'],
+   ['BR-1038','Yesterday · 10:12 AM','Returned','Design Patterns','Liza Bautista']
+ ];
+ $('#transactions').innerHTML=tx.map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td><span class="event-pill ${r[2]==='Borrowed'?'borrow':r[2]==='Returned'?'return':'extend'}">${r[2]}</span></td><td><strong>${r[3]}</strong></td><td>${r[4]}</td></tr>`).join('');
+ const leaders={liked:[['Noli Me Tangere','BK-001',42],['Clean Code','BK-002',37],['A Brief History of Time','BK-005',33],['El Filibusterismo','BK-006',29]],borrowed:[['Clean Code','BK-002',61],['Noli Me Tangere','BK-001',58],['Philippine History','BK-003',44],['Discrete Mathematics','BK-004',39]],viewed:[['Clean Code','BK-002',305],['A Brief History of Time','BK-005',264],['Noli Me Tangere','BK-001',212],['Philippine History','BK-003',148]]};
+ Object.entries(leaders).forEach(([key,rows])=>{
+  const max=rows[0][2];
+  $('#rank-'+key).innerHTML=rows.map((r,i)=>`<li><span class="rank-number">${i+1}</span><span class="rank-title"><b title="${r[0]}">${r[0]}</b><small>${r[1]}</small></span><span class="rank-count">${r[2]}</span><span class="rank-track"><i style="width:${Math.round(r[2]/max*100)}%"></i></span></li>`).join('');
+ });
+ $('#refresh-lib').addEventListener('click',()=>{
+  $('#last-updated').textContent='Preview refreshed at '+new Intl.DateTimeFormat('en-PH',{hour:'numeric',minute:'2-digit'}).format(new Date());
+  toast('Preview refreshed. Live SQL Server data will load in WinForms.');
+ });
+})();
+</script>
+</body>
+</html>
